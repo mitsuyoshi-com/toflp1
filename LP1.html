@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOFエンジニアリング | 長崎県西海市の電気工事・太陽光メンテナンス</title>
+    <meta name="description" content="長崎県西海市のTOFエンジニアリングです。電気工事、太陽光発電所保守メンテナンス、草刈り、パネル洗浄、練習用ゴルフボール販売を行っています。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (アイコン用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Base Variables & Reset --- */
+        :root {
+            --primary-color: #0056b3; /* 信頼感のある青 */
+            --accent-color: #28a745;  /* 自然・クリーンな緑 */
+            --text-color: #333;
+            --bg-light: #f9fbfd;
+            --white: #ffffff;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 90vh;
+            background: linear-gradient(rgba(0, 50, 100, 0.6), rgba(0, 50, 100, 0.4)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-3px);
+        }
+
+        /* --- Section Common --- */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 5px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Golf Section Special Style */
+        .service-card.golf {
+            border-bottom: 5px solid var(--accent-color);
+        }
+        .service-card.golf .service-icon {
+            color: var(--accent-color);
+        }
+
+        /* --- Company Info --- */
+        .company-section {
+            background: var(--white);
+        }
+
+        .company-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .company-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .company-table th, .company-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .company-table th {
+            width: 30%;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* --- Contact --- */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color), #003d80);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact-section .section-title h2 {
+            color: var(--white);
+        }
+        .contact-section .section-title h2::after {
+            background: var(--white);
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            min-width: 250px;
+        }
+
+        .btn-contact:hover {
+            background: #eee;
+            transform: scale(1.05);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+        }
+        
+        .btn-instagram:hover {
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                max-height: 300px;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 15px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .company-table th, .company-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .company-table th {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">TOFエンジニアリング</div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#services">事業内容</a></li>
+                <li><a href="#company">会社概要</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>安心・安全を未来へ繋ぐ<br>エネルギーソリューション</h1>
+            <p>電気工事から太陽光メンテナンス、環境整備まで。<br>長崎県西海市を拠点に、確かな技術を提供します。</p>
+            <a href="#contact" class="btn-primary">お問い合わせはこちら</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title fade-in">
+            <h2>事業内容</h2>
+            <p>確かな技術力で幅広いニーズにお応えします</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>電気工事</h3>
+                <p>一般住宅から業務用施設まで、安全かつ迅速な電気工事を提供いたします。</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-solar-panel"></i>
+                </div>
+                <h3>太陽光発電所<br>保守メンテナンス</h3>
+                <p>O&M（運用・保守）を通じて、発電効率の最大化と設備の長寿命化をサポートします。</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-hand-sparkles"></i>
+                </div>
+                <h3>パネル洗浄</h3>
+                <p>汚れによる発電効率の低下を防ぐため、専用機材でパネルを丁寧に洗浄します。</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>草刈り・環境整備</h3>
+                <p>太陽光発電所敷地内や遊休地の草刈りを行い、設備のトラブル防止と環境保全に努めます。</p>
+            </div>
+
+            <!-- Service 5 (Golf) -->
+            <div class="service-card golf fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-golf-ball"></i>
+                </div>
+                <h3>練習用ゴルフボール販売</h3>
+                <p>高品質な練習用ゴルフボール（ロストボール等）の販売を行っております。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Section -->
+    <section id="company" class="company-section">
+        <div class="section-title fade-in">
+            <h2>会社概要</h2>
+        </div>
+        <div class="company-container fade-in">
+            <table class="company-table">
+                <tr>
+                    <th>名称</th>
+                    <td>TOFエンジニアリング</td>
+                </tr>
+                <tr>
+                    <th>代表者</th>
+                    <td>中村 敏行</td>
+                </tr>
+                <tr>
+                    <th>所在地</th>
+                    <td>〒857-2302<br>長崎県西海市大瀬戸町瀬戸樫浦郷2276-62</td>
+                </tr>
+                <tr>
+                    <th>電話番号</th>
+                    <td><a href="tel:08024800488">080-2480-0488</a></td>
+                </tr>
+                <tr>
+                    <th>メール</th>
+                    <td>nk511203@gmail.com</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-title fade-in">
+            <h2>お問い合わせ</h2>
+            <p>お仕事のご依頼、ご相談はお気軽にご連絡ください</p>
+        </div>
+        
+        <div class="contact-info fade-in">
+            <p>受付時間：9:00〜18:00（不定休）</p>
+        </div>
+
+        <div class="contact-buttons fade-in">
+            <a href="tel:08024800488" class="btn-contact">
+                <i class="fas fa-phone-alt"></i> 電話をかける
+            </a>
+            <a href="mailto:nk511203@gmail.com" class="btn-contact">
+                <i class="fas fa-envelope"></i> メールを送る
+            </a>
+            <a href="https://www.instagram.com/tof71603?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-contact btn-instagram">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TOF Engineering. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
